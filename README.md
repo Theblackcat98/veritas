@@ -5,7 +5,7 @@ A terminal-native chat client (TUI) for OpenAI-compatible APIs, written in Rust.
 Streams responses token-by-token over SSE against any `/v1/chat/completions`
 endpoint — Ollama, llama.cpp server, OpenAI, OpenRouter, vLLM, etc.
 
-![TUI mockup](Mockup%20of%20TUI.png)
+![Mockup of the TUI layout (design mockup, not a capture of the running app)](docs/images/tui-mockup.png)
 
 ## Features
 
@@ -22,8 +22,8 @@ endpoint — Ollama, llama.cpp server, OpenAI, OpenRouter, vLLM, etc.
 - Slash commands with status-line feedback
 - Live `/` command popup: fuzzy-finds the closest slash command above the
   input with a one-line description; `↑`/`↓` select, `Tab` completes,
-  `Enter` runs (D031/D033)
-- Sidebar hide/show via `Ctrl-B` or `/sidebar`; auto-hides below 72×20 (D032)
+  `Enter` runs
+- Sidebar hide/show via `Ctrl-B` or `/sidebar`; auto-hides below 72×20
 - Single-file theme (`src/theme.rs`) for reskinning
 
 ## Configuration
@@ -34,12 +34,12 @@ Everything comes from environment variables:
 |---|---|---|
 | `OPENAI_BASE_URL` | `http://localhost:11434/v1` | API base (Ollama default shown) |
 | `OPENAI_API_KEY` | *(empty)* | Bearer token; omitted from requests when unset |
-| `OPENAI_MODEL` | *(unset — auto-detected)* | Model id; probed from the engine's `GET /models` when unset (D030) |
+| `OPENAI_MODEL` | *(unset — auto-detected)* | Model id; probed from the engine's `GET /models` when unset |
 | `VERITAS_THEME` | `default` | Theme preset: `default`, `amber`, `green`, or `monochrome` |
 
 Engine-owned parameters are not client config: requests omit `temperature`
 unless you override it at runtime with `/temp`, and the context window is
-probed from the engine (D009).
+probed from the engine.
 
 ## Sidebar telemetry
 
@@ -63,7 +63,7 @@ Type in the input box:
 | `/copy [n]` | Copy latest code block (or block *n*) to system clipboard |
 | `/sessions`, `/session` | Open the session picker (same as Ctrl-S) |
 | `/export <file>` | Write the transcript as markdown |
-| `/model <id>` | Switch model (takes effect on next send; re-probes ctx window); bare `/model` re-detects from the engine (D030) |
+| `/model <id>` | Switch model (takes effect on next send; re-probes ctx window); bare `/model` re-detects from the engine |
 | `/temp <0.0-2.0>` | Override sampling temperature — bare `/temp` shows the effective setting |
 | `/clear` | Reset the conversation (next save starts a new session) |
 | `/sidebar` | Toggle sidebar visibility (same as Ctrl-B; auto-hides below 72×20) |
@@ -77,11 +77,14 @@ one file per conversation, named `sess-<unixsecs>.json`. Sessions are titled
 from the first user message. Press `Ctrl-S` for the picker — ↑/↓ select,
 Enter loads, Esc cancels.
 
-## Run
+## Install and run
+
+Requires a recent stable Rust toolchain and an OpenAI-compatible server (for example Ollama or llama.cpp).
 
 ```sh
 export OPENAI_BASE_URL="http://localhost:11434/v1"
-cargo run --release
+cargo run --release          # run from a checkout
+cargo install --path .       # or install the `veritas-agent` binary into ~/.cargo/bin
 ```
 
 ## Keys
